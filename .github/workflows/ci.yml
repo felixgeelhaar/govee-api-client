@@ -51,6 +51,9 @@ jobs:
     - name: Build project
       run: npm run build
 
+    - name: Verify native Node.js ESM imports
+      run: node --input-type=module -e "import { GoveeClient, Brightness, GoveeDevice } from '@felixgeelhaar/govee-api-client'"
+
   security:
     name: Security Audit
     runs-on: ubuntu-latest
